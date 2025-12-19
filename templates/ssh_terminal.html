@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-4 text-center text-dark">Terminal SSH</h3>
+
+    <form method="POST" class="card p-3 shadow-sm mb-4">
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label for="server_id" class="form-label fw-bold">Chọn Máy Chủ:</label>
+                <select name="server_id" id="server_id" class="form-control" required>
+                    <option value="">-- Chọn máy chủ đã thêm vào hệ thống --</option>
+                    {% for server in servers %}
+                        <option value="{{ server.id }}" 
+                                {% if server.id == selected_server_id|int %} selected {% endif %}>
+                            {{ server.name }} ({{ server.ip }}) - User: {{ server.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <small class="form-text text-muted">Hệ thống sẽ dùng Username và Password đã lưu để kết nối.</small>
+            </div>
+        </div>
+
+        <label for="command" class="mt-3 form-label fw-bold">Lệnh cần chạy:</label>
+        <input type="text" name="command" id="command" class="form-control mb-3" placeholder="vd: ls -la" value="{{ request.form.command if request.form.command else 'ls -la' }}" required>
+
+        <button type="submit" class="btn btn-secondary btn-lg text-dark">Chạy lệnh</button>
+    </form>
+
+    {% if output %}
+    <div class="card p-3 shadow-sm">
+        <h5 class="fw-bold text-success">Kết quả từ máy chủ đã chọn:</h5>
+        <pre class="bg-dark text-white p-3 rounded">{{ output }}</pre>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

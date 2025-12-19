@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="fw-bold text-primary mb-3">📜 Nhật ký Terminal</h3>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Lệnh</th>
+                <th>Kết quả</th>
+                <th>Thời gian</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in logs %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td><pre style="white-space: pre-wrap;">{{ row[2] }}</pre></td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

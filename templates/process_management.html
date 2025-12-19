@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold mb-4 text-center text-dark">Quản lý tiến trình</h2>
+<form method="POST">
+  <div class="row">
+    <div class="col"><input name="ip" class="form-control" placeholder="IP Server" required></div>
+    <div class="col"><input name="user" class="form-control" placeholder="User" required></div>
+    <div class="col"><input name="password" class="form-control" placeholder="Password" type="password" required></div>
+  </div>
+
+  <div class="mt-3">
+    <select name="action" class="form-select">
+      <option value="list">Xem tiến trình</option>
+      <option value="kill">Dừng tiến trình</option>
+      <option value="run">Khởi chạy tiến trình mới</option>
+    </select>
+  </div>
+
+  <div class="mt-2"><input name="pid" class="form-control" placeholder="PID (khi dừng tiến trình)"></div>
+  <div class="mt-2"><input name="command" class="form-control" placeholder="Lệnh chạy (khi khởi chạy tiến trình)"></div>
+
+  <button class="btn btn-outline-secondary">Thực thi</button>
+</form>
+
+{% if result %}
+  <h4 class="mt-4">Kết quả:</h4>
+  <pre>{{ result }}</pre>
+{% endif %}
+{% endblock %}
